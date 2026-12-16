@@ -36,7 +36,7 @@ const searchContacts = contacts.filter((item) => {
 })
 
 const addHandler = () => {
-     setDeleteMessage("");
+    setDeleteMessage("");
     setRemove(false);
     setEditingContact(null);
     setPendingContact(null);
@@ -45,6 +45,7 @@ const addHandler = () => {
 };
 
 const editHandler = (selectedContact) => {
+    setDeleteMessage("");
     setRemove(false);
     setEditingContact(selectedContact);
     setPendingContact(null);
