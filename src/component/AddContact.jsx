@@ -1,71 +1,69 @@
-import { useContext } from "react"
-import styles from "./AddContact.module.css"
-import { ContactInformation } from "../context/ContactContext"
-import { HeaderContext } from "../context/HeaderContext"
+import { Formik, Form } from "formik";
+import styles from "./AddContact.module.css";
+import contactSchema from "../validation/contactSchema";
+import FormField from "./FormField";
 
-function AddContact() {
-    const {editId,contact,alertName,alertEmail,alertPhone}= useContext(ContactInformation)
-    const { cancelHandler,addedHandler,showHandler,isFormValid } = useContext(HeaderContext);
+const emptyContact = {
+    name: "",
+    email: "",
+    work: "",
+    phone: "",
+};
 
+function AddContact({ initialValues, cancelHandler, addedHandler, editId }) {
     return (
-        <div className={styles.contact}>
-            <span onClick={cancelHandler}>🪪</span>
+        <div>
+            <Formik
+                initialValues={initialValues || emptyContact}
+                validationSchema={contactSchema}
+                enableReinitialize
+                validateOnMount
+                onSubmit={addedHandler}
+            >
+                {({ isValid }) => (
+                    <Form className={styles.contact} noValidate>
+                        <span onClick={cancelHandler}>🪪</span>
 
-            <div className={alertName ? `${styles.name} ${styles.invalid}` : styles.name}>
-                <label htmlFor="name">نام و نام خانوادگی : </label>
-                <input
-                    type="text"
-                    name="name"
-                    id="name"
-                    value={contact.name}
-                    onChange={showHandler}
-                />
-                <p>{alertName}</p>
-            </div>
+                        <FormField
+                            name="name"
+                            label="نام و نام خانوادگی :"
+                            placeholder="نام و نام خانوادگی را وارد کنید"
+                            className={styles.name}
+                        />
 
-            <div className={alertEmail ? `${styles.email} ${styles.invalid}` : styles.email}>
-                <label htmlFor="email">ایمیل : </label>
-                <input
-                    type="email"
-                    name="email"
-                    id="email"
-                    value={contact.email}
-                    onChange={showHandler}
-                />
-                    <p>{alertEmail}</p>
-            </div>
+                        <FormField
+                            name="email"
+                            label="ایمیل :"
+                            type="email"
+                            placeholder="example@gmail.com"
+                            className={styles.email}
+                        />
 
-            <div className={styles.work}>
-                <label htmlFor="work">شغل : </label>
-                <input
-                    type="text"
-                    name="work"
-                    id="work"
-                    value={contact.work}
-                    onChange={showHandler}
-                />
-            </div>
+                        <FormField
+                            name="work"
+                            label="شغل :"
+                            placeholder="شغل خود را وارد کنید"
+                            className={styles.work}
+                        />
 
-            <div className={alertPhone ? `${styles.phone} ${styles.invalid}` : styles.phone}>
-                <label htmlFor="phone">تلفن همراه : </label>
-                <input
-                    type="tel"
-                    name="phone"
-                    id="phone"
-                    value={contact.phone}
-                    onChange={showHandler}
-                    maxLength={11}
-                    inputMode="numeric"
-                />
-                <p>{alertPhone}</p>
-            </div>
+                        <FormField
+                            name="phone"
+                            label="تلفن همراه :"
+                            type="tel"
+                            placeholder="09123456789"
+                            className={styles.phone}
+                            maxLength={11}
+                            inputMode="numeric"
+                        />
 
-            <button onClick={addedHandler} disabled={!isFormValid}>
-                {editId ? "ویرایش" : "افزودن"}
-            </button>
-
+                        <button type="submit" disabled={!isValid}>
+                            {editId ? "ویرایش" : "افزودن"}
+                        </button>
+                    </Form>
+                )}
+            </Formik>
         </div>
-    )
+    );
 }
 
-export default AddContact
+export default AddContact;
