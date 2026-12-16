@@ -1,11 +1,18 @@
 {
   "contacts": [
     {
-      "id": "EBD1RtyjTmg",
-      "name": " مهدی نوری",
+      "name": "علی نوروزی",
+      "email": "alinrzz98@gmail.com",
+      "work": "برنامه نویس",
+      "phone": "09016503269",
+      "id": "i4Klt9FjIY0"
+    },
+    {
+      "name": "مهدی نوری",
       "email": "Mahdi99@gmail.com",
       "work": "وکیل",
-      "phone": "09016503269"
+      "phone": "09305269966",
+      "id": "Z-ihocWPBUc"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

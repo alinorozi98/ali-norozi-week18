@@ -1,4 +1,5 @@
-import { Field, ErrorMessage } from "formik";
+import { Field, ErrorMessage,useField } from "formik";
+import styles from "./AddContact.module.css";
 
 function FormField({
     name,
@@ -9,8 +10,9 @@ function FormField({
     maxLength,
     inputMode,
 }) {
+      const [, meta] = useField(name);
     return (
-        <div className={className}>
+        <div className={`${className} ${meta.touched && meta.error ? styles.invalid : ""}`}>
             <label htmlFor={name}>{label}</label>
 
             <Field

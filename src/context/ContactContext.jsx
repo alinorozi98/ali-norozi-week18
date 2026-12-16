@@ -44,6 +44,7 @@ const ContactContext = ({ children }) => {
 
     }, []);
 
+
     const addContact = async (newContact) => {
         try {
             const response = await api.post("/contacts", newContact);
@@ -57,6 +58,7 @@ const ContactContext = ({ children }) => {
             return false;
         }
     };
+
 
     const updateContact = async (id, updatedContact) => {
         try {
@@ -81,6 +83,7 @@ const ContactContext = ({ children }) => {
         }
     };
 
+    
     const deleteContact = async (id) => {
         try {
             await api.delete(`/contacts/${id}`);
