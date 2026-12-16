@@ -1,0 +1,12 @@
+{
+  "contacts": [
+    {
+      "id": "EBD1RtyjTmg",
+      "name": " مهدی نوری",
+      "email": "Mahdi99@gmail.com",
+      "work": "وکیل",
+      "phone": "09016503269"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
