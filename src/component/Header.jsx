@@ -1,5 +1,5 @@
 
-import { useContext} from "react"
+import { useContext,useState} from "react"
 import AddContact from "./AddContact"
 import ContactList from "./ContactList"
 import RemoveContact from "./RemoveContact"
@@ -10,37 +10,11 @@ import { HeaderContext } from "../context/HeaderContext";
 
 
 
-const convertToEnglish = (value) => {
-    return value
-        .replace(/[۰-۹]/g, (number) => "۰۱۲۳۴۵۶۷۸۹".indexOf(number))
-        .replace(/[٠-٩]/g, (number) => "٠١٢٣٤٥٦٧٨٩".indexOf(number))
-}
-
-const isValidEmail = (email) => {
-    const cleanEmail = email.trim()
-    const atPosition = cleanEmail.indexOf("@")
-    const dotPosition = cleanEmail.lastIndexOf(".")
-
-    return (
-        atPosition > 0 &&
-        atPosition === cleanEmail.lastIndexOf("@") &&
-        dotPosition > atPosition + 1 &&
-        dotPosition < cleanEmail.length - 2 &&
-        !cleanEmail.includes(" ")
-    )
-}
-
-const isValidPhone = (phone) => {
-    const englishPhone = convertToEnglish(phone.trim())
-    const onlyNumbers = englishPhone.split("").every(number => "0123456789".includes(number))
-    return englishPhone.length === 11 && englishPhone.startsWith("09") && onlyNumbers
-}
-
 function Header() {
+    const [editingContact, setEditingContact] = useState(null);
+    const [pendingContact, setPendingContact] = useState(null);
     const {
-        emptyContact,contact,setContact,contacts , 
-        setAlertName,setAlertEmail,
-        setAlertPhone,add,setAdd,
+        contacts,add,setAdd,
         editId,setEditId,showEditModal,setShowEditModal,
         showAddModal,setShowAddModal,showSingleDeleteModal,setShowSingleDeleteModal,
         singleDeleteId,setSingleDeleteId,remove,setRemove,
@@ -62,35 +36,29 @@ const searchContacts = contacts.filter((item) => {
 })
 
 const addHandler = () => {
-    setRemove(false)
-    setContact(emptyContact)
-    setEditId(null)
-    setAlertName("")
-    setAlertEmail("")
-    setAlertPhone("")
-    setAdd(add => !add)
-}
+    setRemove(false);
+    setEditingContact(null);
+    setPendingContact(null);
+    setEditId(null);
+    setAdd(true);
+};
 
 const editHandler = (selectedContact) => {
-    setRemove(false)
-    setContact({ ...selectedContact })
-    setEditId(selectedContact.id)
-    setAlertName("")
-    setAlertEmail("")
-    setAlertPhone("")
-    setAdd(true)
-}
+    setRemove(false);
+    setEditingContact(selectedContact);
+    setPendingContact(null);
+    setEditId(selectedContact.id);
+    setAdd(true);
+};
 
 const cancelHandler = () => {
-    setAdd(false)
-    setShowEditModal(false)
-    setShowAddModal(false)
-    setContact(emptyContact)
-    setEditId(null)
-    setAlertName("")
-    setAlertEmail("")
-    setAlertPhone("")
-}
+    setAdd(false);
+    setShowEditModal(false);
+    setShowAddModal(false);
+    setEditId(null);
+    setEditingContact(null);
+    setPendingContact(null);
+};
 
 const deleteAllHandler = () => {
     setRemove(true)
@@ -101,68 +69,33 @@ const closeDeleteModeHandler = () => {
     setRemove(false)
 }
 
-const showHandler = (event) => {
-    const { name, value } = event.target
 
-    setContact(contact => ({
-        ...contact,
-        [name]: value,
-    }))
+const addedHandler = (values) => {
+    const phone = values.phone
+        .replace(/[۰-۹]/g, (digit) =>
+            "۰۱۲۳۴۵۶۷۸۹".indexOf(digit)
+        )
+        .replace(/[٠-٩]/g, (digit) =>
+            "٠١٢٣٤٥٦٧٨٩".indexOf(digit)
+        );
 
-    if (name === "name") {
-        if (value.trim() === "") {
-            setAlertName("لطفا نام مخاطب را وارد کنید.")
-        } else if (value.trim().length < 7) {
-            setAlertName("لطفا حداقل 7 کاراکتر وارد کنید.")
-        } else {
-            setAlertName("")
-        }
-    }
-
-    if (name === "email") {
-        if (value.trim() === "") {
-            setAlertEmail("لطفا ایمیل مخاطب را وارد کنید.")
-        } else if (!isValidEmail(value)) {
-            setAlertEmail("یک ایمیل معتبر وارد کنید.")
-        } else {
-            setAlertEmail("")
-        }
-    }
-
-    if (name === "phone") {
-        if (!isValidPhone(value)) {
-            setAlertPhone("شماره معتبر وارد کنید.")
-        } else {
-            setAlertPhone("")
-        }
-    }
-}
-
-const phoneNumber = convertToEnglish(contact.phone)
-
-const nameIsValid = contact.name.trim().length >= 7
-const emailIsValid = isValidEmail(contact.email)
-const workIsValid = contact.work.trim() !== ""
-const phoneIsValid = isValidPhone(contact.phone)
-
-const isFormValid = nameIsValid && emailIsValid && workIsValid && phoneIsValid
-
-const addedHandler = () => {
-    if (!isFormValid) {
-        return
-    }
+    setPendingContact({
+        ...values,
+        phone,
+    });
 
     if (editId) {
-        setShowEditModal(true)
+        setShowEditModal(true);
     } else {
-        setShowAddModal(true)
+        setShowAddModal(true);
     }
-}
+};
 
 const confirmAddHandler = async () => {
+    if (!pendingContact) return;
+
     const newContact = {
-        ...contact,
-        phone: phoneNumber,
+        ...pendingContact,
         id: v4(),
     };
 
@@ -170,7 +103,6 @@ const confirmAddHandler = async () => {
 
     if (result) {
         setDeleteMessage("1 مخاطب اضافه شد");
-        setShowAddModal(false);
         cancelHandler();
     }
 };
@@ -182,16 +114,15 @@ const cancelAddModalHandler = () => {
 
 
 const confirmEditHandler = async () => {
-    const updatedContact = {
-        ...contact,
-        phone: phoneNumber,
-    };
+    if (!pendingContact || !editId) return;
 
-    const result = await updateContact(editId, updatedContact);
+    const result = await updateContact(
+        editId,
+        pendingContact
+    );
 
     if (result) {
         setDeleteMessage("مخاطب ویرایش شد");
-        setShowEditModal(false);
         cancelHandler();
     }
 };
@@ -221,9 +152,9 @@ const confirmSingleDeleteHandler = async () => {
 
 if (add) {
     return (
-        <HeaderContext.Provider value={{ cancelHandler,addedHandler,showHandler,isFormValid }}>
+        <HeaderContext.Provider value={{ cancelHandler,addedHandler}}>
         <>
-            <AddContact/>
+            <AddContact initialValues={editingContact} cancelHandler={cancelHandler} addedHandler={addedHandler} editId={editId}/>
 
             {showEditModal && (
                 <div className={styles.modalBox}>

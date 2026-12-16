@@ -20,7 +20,7 @@ function ContactList({ selectedContacts=[] , selectContactHandler }) {
         editHandler(item)
     }
 
-    const visibleContacts = remove ? contacts : searchContacts
+    const visibleContacts = searchContacts
 
     return (
         <div className={styles.contact}>
