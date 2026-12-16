@@ -1,16 +1,113 @@
-# React + Vite
+# React Contacts Project
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## About
+A React-based contact management project for adding, editing, searching and deleting contacts.
 
-Currently, two official plugins are available:
+## Features
+- Add a new contact with name, email, work and phone number
+- Edit contact information
+- Delete one contact
+- Select and delete multiple contacts
+- Search contacts by name or email
+- Search and select contacts in bulk delete mode
+- Form validation using Formik and Yup
+- Confirmation messages before adding, editing and deleting
+- Save and manage contacts with Axios and JSON Server
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Technologies Used
+- React
+- JavaScript
+- HTML
+- CSS
+- Axios
+- JSON Server
+- Formik
+- Yup
+- Vite
 
-## React Compiler
+## Installation
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Clone the repository:
 
-## Expanding the ESLint configuration
+```bash
+git clone https://github.com/alinorozi98/ali-norozi-week18.git
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+2. Go to the project directory:
+
+```bash
+cd project-name
+```
+
+3. Install dependencies:
+
+```bash
+npm install
+```
+
+## Usage
+
+First, run JSON Server:
+
+```bash
+npm run server
+```
+
+Then, in another terminal, run the React project:
+
+```bash
+npm run dev
+```
+
+Open your browser and visit:
+
+http://localhost:5173/
+
+
+## Project Structure
+
+```
+ali-norozi-week18
+│
+│
+├── src/
+│   │
+│   ├── component/
+│   │   ├── AddContact.jsx
+│   │   ├── FormField.jsx
+│   │   ├── ContactList.jsx
+│   │   ├── RemoveContact.jsx
+│   │   ├── Choiss.jsx
+│   │   │
+│   │   ├── AddContact.module.css
+│   │   ├── ContactList.module.css
+│   │   ├── Header.module.css
+│   │   └── Choiss.module.css
+│   │
+│   ├── context/
+│   │   ├── ContactContext.jsx
+│   │   └── HeaderContext.jsx
+│   │
+│   ├── services/
+│   │   └── api.js
+│   │
+│   ├── validation/
+│   │   └── contactSchema.js
+│   │
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── global.css
+│
+├── db.json
+├── index.html
+├── package.json
+├── package-lock.json
+├── vite.config.js
+├── eslint.config.js
+├── .gitignore
+└── README.md
+```
+
+## Author
+
+Developed by Your ali norozi
