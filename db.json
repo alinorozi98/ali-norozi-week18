@@ -1,18 +1,46 @@
 {
   "contacts": [
     {
-      "name": "علی نوروزی",
-      "email": "alinrzz98@gmail.com",
-      "work": "برنامه نویس",
-      "phone": "09016503269",
-      "id": "i4Klt9FjIY0"
-    },
-    {
       "name": "مهدی نوری",
       "email": "Mahdi99@gmail.com",
       "work": "وکیل",
       "phone": "09305269966",
-      "id": "Z-ihocWPBUc"
+      "id": "lxMyk46hICk"
+    },
+    {
+      "name": "محمد عباسی",
+      "email": "Mohammad90@gmail.com",
+      "work": "وکیل",
+      "phone": "09122563695",
+      "id": "4s53x-lePTQ"
+    },
+    {
+      "name": "زهرا باقری",
+      "email": "Zahra.ba@gmail.com",
+      "work": "خانه دار",
+      "phone": "09901225698",
+      "id": "Ax4RI-54eZI"
+    },
+    {
+      "name": "زهرا عباسی",
+      "email": "Zahra98@gmail.com",
+      "work": "وکیل",
+      "phone": "09912596884",
+      "id": "QZw6_mCWNmU"
+    },
+    {
+      "name": "علی نوروزی",
+      "email": "alinrzz98@gmail.com",
+      "work": "برنامه نویس",
+      "phone": "09019066695",
+      "id": "xmCe1eOw2K8"
+    },
+    {
+      "name": "رضا نوری",
+      "email": "reza-nori@gmail.com",
+      "work": "کارمند",
+      "phone": "09305269966",
+      "id": "Kb8BkAHERJ4"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -130,6 +130,7 @@ const confirmEditHandler = async () => {
 
 
 const removeHandler = (id) => {
+     setDeleteMessage("")
     setSingleDeleteId(id)
     setShowSingleDeleteModal(true)
 }
