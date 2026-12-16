@@ -1,11 +1,14 @@
-
+import Header from "./component/Header"
+import ContactContext from "./context/ContactContext"
 
 function App() {
-
-
-  return (
-    <div>App</div>
-  )
+    return (
+        <>
+           <ContactContext>
+             <Header />
+           </ContactContext>
+        </>
+    )
 }
 
 export default App
