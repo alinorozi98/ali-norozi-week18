@@ -4,22 +4,11 @@ import api from "../services/api";
 
 export const ContactInformation = createContext();
 
-const emptyContact = {
-    id: "",
-    name: "",
-    email: "",
-    work: "",
-    phone: "",
-};
 
 const ContactContext = ({ children }) => {
 
-    const [contact, setContact] = useState(emptyContact);
     const [contacts, setContacts] = useState([]);
 
-    const [alertName, setAlertName] = useState("");
-    const [alertEmail, setAlertEmail] = useState("");
-    const [alertPhone, setAlertPhone] = useState("");
     const [add, setAdd] = useState(false);
     const [editId, setEditId] = useState(null);
     const [showEditModal, setShowEditModal] = useState(false);
@@ -60,7 +49,7 @@ const ContactContext = ({ children }) => {
             const response = await api.post("/contacts", newContact);
 
             setContacts(prev => [...prev, response.data]);
-
+             setError("");
             return true;
 
         } catch (error) {
@@ -83,7 +72,7 @@ const ContactContext = ({ children }) => {
                         : item
                 )
             );
-
+             setError("");
             return true;
 
         } catch (error) {
@@ -101,7 +90,7 @@ const ContactContext = ({ children }) => {
                     String(item.id) !== String(id)
                 )
             );
-
+             setError("");
             return true;
 
         } catch (error) {
@@ -113,11 +102,12 @@ const ContactContext = ({ children }) => {
     return (
         <ContactInformation.Provider
             value={{
-                emptyContact,contact,setContact,contacts,setContacts,
-                alertName,setAlertName,alertEmail,setAlertEmail,
-                alertPhone,setAlertPhone,add,setAdd,editId,setEditId,
-                showEditModal,setShowEditModal,showAddModal,setShowAddModal,
-                showSingleDeleteModal,setShowSingleDeleteModal,singleDeleteId,setSingleDeleteId,
+                contacts,setContacts,
+                add,setAdd,editId,setEditId,
+                showEditModal,setShowEditModal,
+                showAddModal,setShowAddModal,
+                showSingleDeleteModal,setShowSingleDeleteModal,
+                singleDeleteId,setSingleDeleteId,
                 remove,setRemove,deleteMessage,setDeleteMessage,
                 search,setSearch,loading,error,
                 addContact,updateContact,deleteContact,
